@@ -1,0 +1,139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+.app {
+    width: 750px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.item {
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid #5e35b1;
+    animation: softBlinkLavender 1.4s ease-in-out infinite;
+    box-shadow: 0 4px 12px rgba(179, 157, 219, 0.1);
+    transition: background-color 0.4s ease, box-shadow 0.3s ease;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 20px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    user-select: none;
+}
+
+.title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #5e35b1;
+    user-select: none;
+    transition: color 0.4s ease;
+}
+
+.btn {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #b39ddb;
+    color: #7e57c2;
+    border-radius: 10px;
+    background: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: monospace;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.4s ease;
+}
+
+.btn:hover {
+    background-color: rgba(179, 157, 219, 0.15);
+}
+
+.content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-inner {
+    overflow: hidden;
+}
+
+.text {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.6;
+    font-weight: 500;
+    padding: 0 20px 20px 20px;
+}
+
+.item.active {
+    background-color: #7e57c2;
+    box-shadow: 0 8px 20px rgba(126, 87, 194, 0.3);
+    border-color: rgba(248, 187, 208, 1);
+    animation: softBlinkPink 1.5s ease-in-out infinite;
+}
+
+.item.active .title {
+    color: #fff;
+}
+
+.item.active .content {
+    grid-template-rows: 1fr;
+}
+
+.item.active .btn {
+    background-color: #7e57c2;
+    color: #fff;
+    border: 3px solid #f8bbd0;
+    transform: rotate(180deg);
+    animation: softBlinkPink 1s ease infinite;
+}
+
+@keyframes softBlinkLavender {
+
+    0%,
+    100% {
+        border-color: rgba(179, 157, 219, 0.3);
+    }
+
+    50% {
+        border-color: rgba(179, 157, 219, 1);
+    }
+}
+
+@keyframes softBlinkPink {
+
+    0%,
+    100% {
+        border-color: rgba(248, 187, 208, 0.4);
+    }
+
+    50% {
+        border-color: rgba(248, 187, 208, 1);
+    }
+}
